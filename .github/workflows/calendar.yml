@@ -1,0 +1,14 @@
+name: Test calendrier Fortnite
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tester le calendrier
+        run: |
+          curl -L -A "Mozilla/5.0" -s -w "\nHTTP_STATUS:%{http_code}\n" "https://fortnitetracker.com/events.ics?region=EU" -o calendrier.ics
+          echo "Contenu reçu :"
+          head -c 500 calendrier.ics
